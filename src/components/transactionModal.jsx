@@ -3,18 +3,14 @@ import { useState } from "react";
 import "./TransactionModal.css";
 
 function TransactionModal({ onClose }) {
-  // Estados dos campos
   const [type, setType] = useState("despesa");
   const [description, setDescription] = useState("");
   const [amount, setAmount] = useState("");
   const [category, setCategory] = useState("");
   const [date, setDate] = useState("");
   const [notes, setNotes] = useState("");
-
-  // Estado para mensagens de validação
   const [error, setError] = useState("");
 
-  // Categorias disponíveis
   const categories = {
     receita: [
       "Salário",
@@ -35,13 +31,51 @@ function TransactionModal({ onClose }) {
     ]
   };
 
-  // Atualiza o tipo de movimentação
+  // Formata a data automaticamente em DD/MM/AAAA
+  function handleDateChange(event) {
+    let value = event.target.value.replace(/\D/g, "");
+
+    value = value.slice(0, 8);
+
+    if (value.length > 4) {
+      value = value.replace(
+        /^(\d{2})(\d{2})(\d{0,4})$/,
+        "$1/$2/$3"
+      );
+    } else if (value.length > 2) {
+      value = value.replace(
+        /^(\d{2})(\d{0,2})$/,
+        "$1/$2"
+      );
+    }
+
+    setDate(value);
+  }
+
+  // Verifica se a data existe no calendário
+  function isValidDate(value) {
+    const match = value.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+
+    if (!match) return false;
+
+    const day = Number(match[1]);
+    const month = Number(match[2]);
+    const year = Number(match[3]);
+
+    const parsedDate = new Date(year, month - 1, day);
+
+    return (
+      parsedDate.getFullYear() === year &&
+      parsedDate.getMonth() === month - 1 &&
+      parsedDate.getDate() === day
+    );
+  }
+
   function handleTypeChange(newType) {
     setType(newType);
     setCategory("");
   }
 
-  // Validação dos campos
   function handleSubmit(event) {
     event.preventDefault();
 
@@ -60,19 +94,21 @@ function TransactionModal({ onClose }) {
       return;
     }
 
-    if (!date) {
-      setError("Informe a data da movimentação.");
+    if (!isValidDate(date)) {
+      setError("Informe uma data válida no formato DD/MM/AAAA.");
       return;
     }
 
     setError("");
+
+    const [day, month, year] = date.split("/");
 
     const movimentacao = {
       type,
       description: description.trim(),
       amount: Number(amount),
       category,
-      date,
+      date: `${year}-${month}-${day}`,
       notes: notes.trim()
     };
 
@@ -107,7 +143,6 @@ function TransactionModal({ onClose }) {
         </header>
 
         <form className="transaction-form" onSubmit={handleSubmit}>
-          {/* Tipo */}
           <div className="form-group">
             <label>Tipo de movimentação</label>
 
@@ -136,7 +171,6 @@ function TransactionModal({ onClose }) {
             </div>
           </div>
 
-          {/* Descrição */}
           <div className="form-group">
             <label htmlFor="description">Descrição</label>
 
@@ -150,7 +184,6 @@ function TransactionModal({ onClose }) {
             />
           </div>
 
-          {/* Valor */}
           <div className="form-group">
             <label htmlFor="amount">Valor</label>
 
@@ -169,7 +202,6 @@ function TransactionModal({ onClose }) {
             </div>
           </div>
 
-          {/* Categoria */}
           <div className="form-group">
             <label htmlFor="category">Categoria</label>
 
@@ -188,19 +220,21 @@ function TransactionModal({ onClose }) {
             </select>
           </div>
 
-          {/* Data */}
+          {/* Data no formato brasileiro */}
           <div className="form-group">
             <label htmlFor="date">Data</label>
 
             <input
               id="date"
-              type="date"
+              type="text"
+              placeholder="DD/MM/AAAA"
               value={date}
-              onChange={(event) => setDate(event.target.value)}
+              onChange={handleDateChange}
+              inputMode="numeric"
+              maxLength={10}
             />
           </div>
 
-          {/* Observações */}
           <div className="form-group">
             <label htmlFor="notes">
               Observações <span>(opcional)</span>
@@ -216,14 +250,12 @@ function TransactionModal({ onClose }) {
             />
           </div>
 
-          {/* Erro */}
           {error && (
             <div className="form-error" role="alert">
               {error}
             </div>
           )}
 
-          {/* Ações */}
           <div className="form-actions">
             <button
               type="button"
