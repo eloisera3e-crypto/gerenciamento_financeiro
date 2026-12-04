@@ -1,0 +1,36 @@
+
+.app {
+  min-height: 100vh;
+  padding: 40px;
+
+  background-color: #f7f7f2;
+  color: #263b32;
+
+  font-family: Arial, sans-serif;
+}
+
+.app h1 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.app p {
+  color: #77736b;
+  margin-bottom: 25px;
+}
+
+.app button {
+  padding: 12px 20px;
+
+  background-color: #263b32;
+  color: white;
+
+  border: none;
+  border-radius: 8px;
+
+  cursor: pointer;
+}
+
+.app button:hover {
+  background-color: #365447;
+}
