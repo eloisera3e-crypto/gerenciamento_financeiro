@@ -6,7 +6,7 @@ import {
   parseCurrency
 } from "../utils/formatCurrency";
 
-function TransactionModal({ onClose }) {
+function TransactionModal({ onClose, onSave}) {
   const [type, setType] = useState("despesa");
   const [description, setDescription] = useState("");
   const [amount, setAmount] = useState("");
@@ -118,11 +118,8 @@ function TransactionModal({ onClose }) {
       date: `${year}-${month}-${day}`,
       notes: notes.trim()
     };
-
-    console.log("Movimentação preenchida:", movimentacao);
-
-    alert("Formulário preenchido com sucesso!");
-
+    
+    onSave(movimentacao);
     onClose();
   }
 

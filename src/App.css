@@ -34,3 +34,37 @@
 .app button:hover {
   background-color: #365447;
 }
+
+/* Salvamento de movimentações */
+
+.transactions {
+  margin-top: 40px;
+  width: 100%;
+  max-width: 700px;
+  align-items: center;
+  justify-content: center;
+}
+
+.transactions h2 {
+  margin-bottom: 20px;
+  align-items: center;
+  justify-content: center;
+}
+
+.transaction-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+  border: 1px solid #dedad1;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.transaction-item p {
+  margin-top: 5px;
+  color: #777;
+  font-size: 14px;
+}
