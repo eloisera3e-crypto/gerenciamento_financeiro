@@ -1,6 +1,10 @@
 
 import { useState } from "react";
 import "./TransactionModal.css";
+import {
+  formatCurrencyInput,
+  parseCurrency
+} from "../utils/formatCurrency";
 
 function TransactionModal({ onClose }) {
   const [type, setType] = useState("despesa");
@@ -84,7 +88,10 @@ function TransactionModal({ onClose }) {
       return;
     }
 
-    if (!amount || Number(amount) <= 0) {
+    
+  const numericAmount = parseCurrency(amount);
+
+    if (!amount || numericAmount <= 0) {
       setError("Informe um valor maior que zero.");
       return;
     }
@@ -106,7 +113,7 @@ function TransactionModal({ onClose }) {
     const movimentacao = {
       type,
       description: description.trim(),
-      amount: Number(amount),
+      amount: numericAmount,
       category,
       date: `${year}-${month}-${day}`,
       notes: notes.trim()
@@ -184,6 +191,7 @@ function TransactionModal({ onClose }) {
             />
           </div>
 
+          
           <div className="form-group">
             <label htmlFor="amount">Valor</label>
 
@@ -192,15 +200,17 @@ function TransactionModal({ onClose }) {
 
               <input
                 id="amount"
-                type="number"
+                type="text"
                 placeholder="0,00"
                 value={amount}
-                onChange={(event) => setAmount(event.target.value)}
-                min="0.01"
-                step="0.01"
+                onChange={(event) =>
+                  setAmount(formatCurrencyInput(event.target.value))
+                }
+                inputMode="numeric"
               />
             </div>
           </div>
+
 
           <div className="form-group">
             <label htmlFor="category">Categoria</label>
