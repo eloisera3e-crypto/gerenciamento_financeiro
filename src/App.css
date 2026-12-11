@@ -7,6 +7,11 @@
   color: #263b32;
 
   font-family: Arial, sans-serif;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
 .app h1 {
@@ -19,10 +24,15 @@
   margin-bottom: 25px;
 }
 
+#principal {
+  background-color: #3ee00d;
+  color: rgb(0, 0, 0);
+}
+
 .app button {
   padding: 12px 20px;
 
-  background-color: #263b32;
+  background-color: #122b1a;
   color: white;
 
   border: none;
@@ -43,6 +53,11 @@
   max-width: 700px;
   align-items: center;
   justify-content: center;
+  border: 2px solid rgba(0, 0, 0, 0.233);
+  border-style: dashed;
+  border-radius: 10px;
+
+  padding: 10px 25px ;
 }
 
 .transactions h2 {

@@ -24,10 +24,10 @@ function App() {
 
   return (
     <main className="app">
-      <h1>Finora</h1>
-      <p>Gerencie suas finanças pessoais.</p>
+      <h1>ElRoal</h1>
+      <p>Gerencie suas finanças pessoais de forma inteligente, sem complicações.</p>
 
-      <button onClick={() => setModalOpen(true)}>
+      <button id="principal" onClick={() => setModalOpen(true)}>
         Adicionar movimentação
       </button>
 
